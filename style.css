@@ -1,0 +1,88 @@
+style.css
+body {
+    font-family: 'Comic Sans MS', sans-serif;
+    background: linear-gradient(135deg, #db90e5, #efa995);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    background: #000000;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: #f88075;
+}
+
+.track {
+    position: relative;
+    height: 50px;
+    background: #cae6f3;
+    margin: 20px 0;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.character {
+    width: 50px;
+    height: 50px;
+    background-image: url('boneca.jpg'); /* Imagem da bonequinha cacheada */
+    background-size: cover;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: left 0.5s ease;
+}
+
+.question-container input {
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #ff6f61;
+    width: 120px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#submit { background-color: #ff6f61; color: white; }
+#submit:hover { background-color: #ff3b2f; }
+#next { background-color: #6fc1ff; color: white; }
+#next:hover { background-color: #0095ff; }
+#restart { background-color: #ffda61; color: #333; margin-top: 15px; }
+#restart:hover { background-color: #ffc107; }
+
+.feedback {
+    font-size: 20px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.medal {
+    font-size: 32px;
+    margin: 20px 0;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.5s ease-in-out;
+}
+
+.medal.show {
+    opacity: 1;
+    transform: scale(1);
+}
