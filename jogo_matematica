@@ -1,0 +1,43 @@
+import random
+
+def gerar_pergunta():
+    operacoes = ['+', '-', '*']
+    operacao = random.choice(operacoes)
+    numero1 = random.randint(1, 10)
+    numero2 = random.randint(1, 10)
+    
+    if operacao == '+':
+        resposta_correta = numero1 + numero2
+    elif operacao == '-':
+        resposta_correta = numero1 - numero2
+    else:
+        resposta_correta = numero1 * numero2
+    
+    return f"{numero1} {operacao} {numero2}", resposta_correta
+
+def jogo_matematica():
+    print("🎉 Bem-vindo ao Jogo de Matemática Interativa! 🎉")
+    nome = input("Digite seu nome: ")
+    pontos = 0
+
+    for rodada in range(5):  # 5 perguntas por jogo
+        pergunta, resposta_correta = gerar_pergunta()
+        print(f"\nPergunta {rodada + 1}: {pergunta} = ?")
+        resposta = input("Sua resposta: ")
+        
+        # Verifica se a resposta é um número
+        if not resposta.isdigit():
+            print("Resposta inválida! Por favor, digite um número.")
+            continue
+        
+        if int(resposta) == resposta_correta:
+            print("✅ Correto!")
+            pontos += 1
+        else:
+            print(f"❌ Errado! A resposta correta é {resposta_correta}.")
+
+    print(f"\nParabéns, {nome}! Você fez {pontos} ponto(s) de 5.")
+
+# Executa o jogo
+if __name__ == "__main__":
+    jogo_matematica()
